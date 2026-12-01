@@ -1,10 +1,11 @@
 test_raises_for_other_http_errors (test_emotion_detection.TestEmotionDetector.test_raises_for_other_http_errors) ... ok
 test_returns_emotion_scores_and_dominant_emotion (test_emotion_detection.TestEmotionDetector.test_returns_emotion_scores_and_dominant_emotion) ... ok
 test_returns_none_scores_for_bad_request (test_emotion_detection.TestEmotionDetector.test_returns_none_scores_for_bad_request) ... ok
+test_returns_none_scores_for_blank_text_without_request (test_emotion_detection.TestEmotionDetector.test_returns_none_scores_for_blank_text_without_request) ... ok
 test_returns_formatted_emotion_scores (test_emotion_detection.TestEmotionDetectorRoute.test_returns_formatted_emotion_scores) ... ok
-test_returns_invalid_text_message (test_emotion_detection.TestEmotionDetectorRoute.test_returns_invalid_text_message) ... ok
+test_returns_invalid_text_message_for_blank_input (test_emotion_detection.TestEmotionDetectorRoute.test_returns_invalid_text_message_for_blank_input) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.024s
+Ran 6 tests in 0.034s
 
 OK
