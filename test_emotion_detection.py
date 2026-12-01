@@ -44,7 +44,7 @@ class TestEmotionDetector(unittest.TestCase):
         response = Mock(status_code=400)
         post.return_value = response
 
-        result = emotion_detector("")
+        result = emotion_detector("invalid request")
 
         self.assertEqual(
             result,
@@ -60,6 +60,23 @@ class TestEmotionDetector(unittest.TestCase):
         response.raise_for_status.assert_not_called()
 
     @patch("EmotionDetection.emotion_detection.requests.post")
+    def test_returns_none_scores_for_blank_text_without_request(self, post):
+        result = emotion_detector("   ")
+
+        self.assertEqual(
+            result,
+            {
+                "anger": None,
+                "disgust": None,
+                "fear": None,
+                "joy": None,
+                "sadness": None,
+                "dominant_emotion": None,
+            },
+        )
+        post.assert_not_called()
+
+    @patch("EmotionDetection.emotion_detection.requests.post")
     def test_raises_for_other_http_errors(self, post):
         response = Mock(status_code=503)
         response.raise_for_status.side_effect = requests.HTTPError("Service unavailable")
@@ -73,10 +90,7 @@ class TestEmotionDetectorRoute(unittest.TestCase):
     def setUp(self):
         self.client = app.test_client()
 
-    @patch("server.emotion_detector")
-    def test_returns_invalid_text_message(self, detector):
-        detector.return_value = {"dominant_emotion": None}
-
+    def test_returns_invalid_text_message_for_blank_input(self):
         response = self.client.get(
             "/emotionDetector", query_string={"textToAnalyze": ""}
         )
